@@ -1,7 +1,8 @@
 import { Injectable, inject } from '@angular/core';
-import { HttpClient, HttpParams } from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
 import { environment } from '../../environments/environment';
+import { AuthService } from './auth.service';
 
 export interface SubjectStat { name: string; hours: number; visits: number; percentage?: number; }
 export interface MonthlyStat { monthKey: string; monthName: string; totalHours: number; totalVisits: number; subjects: SubjectStat[]; expanded?: boolean; percentageOfMax?: number; }
@@ -15,15 +16,17 @@ export interface DashboardData {
 @Injectable({ providedIn: 'root' })
 export class SummaryService {
   private http = inject(HttpClient);
+  private authService = inject(AuthService);
   private apiUrl = `${environment.apiUrl}/time-entries`;
 
   async getData(mode: 'personal' | 'global' = 'personal'): Promise<DashboardData> {
-    const scope = mode === 'global' ? 'all' : 'personal';
-    const params = new HttpParams().set('scope', scope);
+    let events = await firstValueFrom(this.http.get<any[]>(this.apiUrl));
 
-    const events = await firstValueFrom(
-      this.http.get<any[]>(this.apiUrl, { params })
-    );
+    if (mode === 'personal') {
+      const currentUserId = this.authService.user()?.id;
+      events = events.filter(event => event.volunteer_id === currentUserId);
+    }
+
     return this.buildStats(events);
   }
 
