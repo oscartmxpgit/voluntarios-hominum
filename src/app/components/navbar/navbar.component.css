@@ -477,3 +477,142 @@
         padding: 0 16px;
     }
 }
+
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.notifications-dropdown {
+  position: relative;
+}
+
+.notification-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.notification-button:hover {
+  background: rgba(0, 0, 0, 0.06);
+}
+
+.notification-badge {
+  position: absolute;
+  top: 2px;
+  right: 1px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: #e41e3f;
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 18px;
+  text-align: center;
+}
+
+.notifications-menu {
+  width: 340px;
+  max-width: 92vw;
+  right: 0;
+  padding: 0.5rem 0;
+}
+
+.notifications-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.25rem 0.9rem 0.5rem;
+}
+
+.mark-all-btn {
+  border: none;
+  background: transparent;
+  color: #1877f2;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mark-all-btn:hover {
+  text-decoration: underline;
+}
+
+.notifications-list {
+  max-height: 360px;
+  overflow-y: auto;
+}
+
+.notification-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  width: 100%;
+  padding: 0.65rem 0.9rem;
+  border: none;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.notification-item:hover {
+  background: rgba(0, 0, 0, 0.04);
+}
+
+.notification-item.unread {
+  background: rgba(24, 119, 242, 0.08);
+}
+
+.unread-dot {
+  flex: 0 0 8px;
+  width: 8px;
+  height: 8px;
+  margin-top: 0.4rem;
+  border-radius: 999px;
+  background: transparent;
+}
+
+.unread-dot.visible {
+  background: #1877f2;
+}
+
+.notification-body {
+  min-width: 0;
+  flex: 1;
+}
+
+.notification-title {
+  font-size: 0.85rem;
+  color: #111827;
+}
+
+.notification-text {
+  margin: 0.2rem 0;
+  font-size: 0.82rem;
+  color: #374151;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.notification-time {
+  color: #6b7280;
+}
+
+.notifications-empty {
+  padding: 1rem;
+  font-size: 0.85rem;
+  color: #6b7280;
+  text-align: center;
+}

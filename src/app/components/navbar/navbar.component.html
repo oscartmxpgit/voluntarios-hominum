@@ -1,6 +1,6 @@
 <nav class="navbar">
   <div class="navbar-left">
-    <button class="menu-toggle" (click)="toggleMenu()" aria-label="Toggle menu">
+    <button class="menu-toggle" (click)="toggleMenu($event)" aria-label="Abrir menú">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <line x1="4" y1="12" x2="20" y2="12"></line>
         <line x1="4" y1="6" x2="20" y2="6"></line>
@@ -30,8 +30,71 @@
   <div class="navbar-right">
     @if (authService.isLoggedIn()) {
       @if (authService.user() && !authService.isForbidden()) {
+        <div class="notifications-dropdown">
+          <button
+            type="button"
+            class="notification-button"
+            (click)="toggleNotifications($event)"
+            aria-label="Notificaciones de observaciones"
+            [attr.aria-expanded]="isNotificationsOpen">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+            </svg>
+            @if (notificationsService.unreadCount() > 0) {
+              <span class="notification-badge">
+                {{ notificationsService.unreadCount() > 99 ? '99+' : notificationsService.unreadCount() }}
+              </span>
+            }
+          </button>
+
+          @if (isNotificationsOpen) {
+            <div class="dropdown-menu notifications-menu">
+              <div class="notifications-header">
+                <strong>Observaciones</strong>
+                @if (notificationsService.unreadCount() > 0) {
+                  <button
+                    type="button"
+                    class="mark-all-btn"
+                    (click)="clearAllNotifications($event)">
+                    Limpiar todo
+                  </button>
+                }
+              </div>
+              <hr>
+
+              @if (notificationsService.notifications().length === 0) {
+                <div class="notifications-empty">
+                  No hay observaciones nuevas en tus registros.
+                </div>
+              } @else {
+                <div class="notifications-list">
+                  @for (item of notificationsService.notifications(); track item.key) {
+                    <button
+                      type="button"
+                      class="notification-item unread"
+                      (click)="openNotification(item)">
+                      <span class="unread-dot visible"></span>
+                      <div class="notification-body">
+                        <div class="notification-title">
+                          <strong>{{ item.entryLabel }}</strong>
+                          <span>· {{ item.authorName }}</span>
+                        </div>
+                        <p class="notification-text">{{ item.commentText }}</p>
+                        <small class="notification-time">
+                          {{ item.timestamp | date:'dd/MM/yyyy HH:mm' }}
+                        </small>
+                      </div>
+                    </button>
+                  }
+                </div>
+              }
+            </div>
+          }
+        </div>
+
         <div class="user-dropdown">
-          <button class="user-button" (click)="toggleUserMenu()">
+          <button class="user-button" (click)="toggleUserMenu($event)">
             @if (authService.user()?.imageUrl) {
               <img [src]="authService.user()?.imageUrl" class="avatar" alt="Avatar">
             }
