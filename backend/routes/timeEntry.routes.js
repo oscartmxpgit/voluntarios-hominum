@@ -462,9 +462,9 @@ router.get(
 
 
       const params = [];
+      const wantsAll = req.query.scope === 'all';
 
-
-      if (!isCoordinator(req)) {
+      if (!wantsAll || !isCoordinator(req)) {
 
         sql += `
           WHERE t.volunteer_id = ?

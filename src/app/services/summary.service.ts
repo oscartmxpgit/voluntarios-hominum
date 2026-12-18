@@ -1,5 +1,5 @@
 import { Injectable, inject } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
 import { environment } from '../../environments/environment';
 
@@ -17,15 +17,13 @@ export class SummaryService {
   private http = inject(HttpClient);
   private apiUrl = `${environment.apiUrl}/time-entries`;
 
-  // Al pasar el modo, si es 'global' el backend debería retornar todo
-  // Si es 'personal', el backend ya filtra por el ID del usuario actual.
   async getData(mode: 'personal' | 'global' = 'personal'): Promise<DashboardData> {
-    // Aquí es donde se construye la URL con el query param
-    const url = mode === 'global'
-      ? `${this.apiUrl}?scope=all`
-      : this.apiUrl;
+    const scope = mode === 'global' ? 'all' : 'personal';
+    const params = new HttpParams().set('scope', scope);
 
-    const events = await firstValueFrom(this.http.get<any[]>(url));
+    const events = await firstValueFrom(
+      this.http.get<any[]>(this.apiUrl, { params })
+    );
     return this.buildStats(events);
   }
 
